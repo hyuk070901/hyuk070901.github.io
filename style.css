@@ -65,3 +65,9 @@ footer{background:#1d1a12;color:#f3ecd6;font-size:14px}footer :focus-visible{out
 @media(max-width:900px){.top{order:-1}}
 .doc .w{max-width:760px}.doc h2{margin-top:36px}.doc p,.doc ul{margin-top:12px}.doc ul{padding-left:1.3em}
 footer ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin-bottom:10px}footer li a{display:inline-block;padding:8px 0}
+.tw{overflow-x:auto}.doc table{font-size:15px}.doc .tw{margin-top:12px}.doc td,.doc th{vertical-align:top}.doc ol{margin-top:12px;padding-left:1.3em}.doc h1{margin-top:8px}
+.gl{list-style:none;padding:0!important}.gl li{border-top:1.5px solid #1d1a1230;padding:14px 0}.gl a{font-weight:700;font-size:18px}.gl p{margin-top:4px}
+.rel{padding-top:0}.rel ul{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 32px}
+.note{margin-top:12px;font-weight:500}#v-g,#v-s{font-size:clamp(36px,4.6vw,58px)}
+@media(max-width:640px){nav{gap:4px}nav a{font-size:14px}}
+.tx th,.tx td{text-align:left}.tx td:nth-child(2){min-width:64px}

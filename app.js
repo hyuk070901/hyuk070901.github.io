@@ -62,6 +62,12 @@ if($('p-out')){
  $('p-days').onclick=e=>{const d=e.target.dataset.d;if(d){const i=+d;s.days=s.days.includes(i)?s.days.filter(x=>x!==i):[...s.days,i].sort();days();draw();$('p-days').children[i].focus()}};
  bind('p-',s,['wage','h','full'],draw);draw();
 }
+if($('v-g')){
+ const s=load('vat',{sales:90000000,card:95,buy:28000000,free:5000000});
+ const draw=()=>{const r=Calc.vat(s),g=Math.round(r.gen);$('v-l1').textContent=g<0?'일반과세자가 돌려받는 부가세':'일반과세자 1년 부가세';$('v-g').textContent=won(Math.abs(g));$('v-s').textContent=r.simple===null?'대상 아님':won(r.simple);$('v-cc').textContent=won(r.cc);$('v-fc').textContent=won(r.free);
+  $('v-note').textContent=r.simple===null?'1년 매출이 1억 400만 원 이상이면 간이과세 대상이 아닙니다.':s.sales<48e6?'1년 매출이 4,800만 원보다 적은 간이과세자는 세금이 면제됩니다. 신고는 해야 합니다.':g<r.simple?'이 숫자에서는 일반과세자가 '+won(r.simple-g)+' 유리합니다.':'이 숫자에서는 간이과세자가 '+won(g-r.simple)+' 유리합니다.';save('vat',s)};
+ bind('v-',s,['sales','card','buy','free'],draw);draw();
+}
 const views=[...document.querySelectorAll('[data-view]')];
-if(views.length>1){const nv=document.querySelectorAll('nav a');const go=t=>{const h=location.hash.slice(1),v=views.some(x=>x.dataset.view===h)?h:'cost';views.forEach(x=>x.hidden=x.dataset.view!==v);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(t)scrollTo(0,0)};addEventListener('hashchange',()=>go(1));go()}
+if(views.length>1){const nv=document.querySelectorAll('nav a');const go=t=>{const h=location.hash.slice(1),v=views.some(x=>x.dataset.view===h)?h:'cost';views.forEach(x=>x.hidden=x.dataset.view!==v);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(v.startsWith('g-')?'guides':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(t)scrollTo(0,0)};addEventListener('hashchange',()=>go(1));go()}
 }
