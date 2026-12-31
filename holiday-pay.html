@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>2027 주휴수당 계산기 | 한잔계산</title>
+<meta name="description" content="근무 요일과 시급으로 주휴수당 대상 여부, 주급, 예상 월급을 계산합니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css"><link rel="canonical" href="https://hyuk070901.github.io/holiday-pay.html"></head><body>
+<header><div class="w"><a class="logo" href="index.html">한잔계산</a><nav aria-label="계산기"><a href="index.html">메뉴 원가</a><a href="daily-goal.html">하루 목표</a><a href="holiday-pay.html" aria-current=page>주휴수당</a></nav></div></header>
+<main data-view="pay"><section class="tool band"><div class="w">
+<h1>주휴수당, 얼마를 줘야 할까?</h1><p class="lead">근무 요일과 시간을 넣으면 주휴수당 대상인지와 한 주, 한 달 급여를 알려 줍니다.</p>
+<div class="two"><div>
+<div class="g2"><label for="p-year">적용 연도<select id="p-year"><option value="2026">2026년</option><option value="2027">2027년</option></select></label><label>시급<div class="in"><input id="p-wage" inputmode="numeric"><span>원</span></div></label></div>
+<div class="set"><h3>일하기로 한 요일</h3><div class="chips" id="p-days" role="group" aria-label="근무 요일"></div></div>
+<div class="set g2"><label>하루 근무 시간<div class="in"><input id="p-h" inputmode="decimal"><span>시간</span></div></label></div>
+<p class="sm" style="margin-top:6px">쉬는 시간은 빼고 넣으세요. 30분은 0.5시간입니다.</p>
+<label class="chk"><input type="checkbox" id="p-full">이번 주 약속한 날에 모두 출근했어요</label></div>
+<div class="out" aria-live="polite"><p>한 주 주휴수당</p><strong class="big" id="p-out"></strong><p id="p-why" style="margin-top:8px"></p><div class="week" id="p-week" aria-hidden="true"></div>
+<dl class="res"><div><dt>주급 (주휴수당 포함)</dt><dd id="p-w"></dd></div><div><dt>예상 월급 (세전)</dt><dd id="p-m"></dd></div></dl><p class="warn" id="p-warn" hidden></p></div>
+</div></div></section>
+<section class="band"><div class="w txt">
+<div><h2>누가 받나요?</h2><ol><li>4주 평균으로 1주에 일하기로 한 시간이 15시간 이상이고</li><li>그 주에 일하기로 한 날 모두 출근한 직원입니다.</li></ol><p>시간제 직원도 두 조건을 채우면 받습니다. 실제로 더 일한 시간이 아니라 근로계약에서 정한 시간이 기준입니다.</p><h3>결근하면 어떻게 되나요?</h3><p>약속한 날에 하루라도 결근하면 그 주의 주휴수당은 생기지 않습니다. 지각이나 조퇴는 결근과 다릅니다.</p><h3>직원이 5명보다 적어도 줘야 하나요?</h3><p>네. 직원 수와 관계없이 적용됩니다.</p></div>
+<div><h2>계산하는 법</h2><p class="f">주휴수당 = 1주 근무 시간 ÷ 40 × 8 × 시급</p><p>1주 근무 시간은 40시간까지만 반영하므로 주휴수당은 하루 8시간분을 넘지 않습니다. 일반 직원이 주 5일, 40시간 일하는 매장을 기준으로 한 식입니다.</p><p>예상 월급은 한 달을 평균 4.345주로 계산합니다. 연장·야간·휴일수당과 세금, 4대보험은 들어 있지 않습니다.</p><h3>근거 자료</h3><ul><li><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156773394">2027년 최저임금 10,700원, 고용노동부 보도자료</a></li><li><a href="https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1307833_1118.html">단시간 근로자 주휴수당, 복지로</a></li></ul><p class="sm">2026년 12월 31일 확인. 실제 지급 전에는 고용노동부 상담전화 1350에서 확인하세요.</p></div>
+</div></section>
+<section class="next band"><div class="w"><h2>메뉴 가격은 제대로 받고 있을까?</h2><a class="btn" href="index.html">메뉴 원가 계산하기</a></div></section></main>
+
+<footer class="band"><div class="w"><ul><li><a href="about.html">소개</a></li><li><a href="contact.html">문의</a></li><li><a href="privacy.html">개인정보처리방침</a></li></ul><p>입력한 숫자는 이 브라우저에만 저장됩니다. 계산 결과는 참고용이며 세무·노무 상담을 대신하지 않습니다.</p></div></footer>
+<script src="calc.js"></script><script src="app.js"></script></body></html>
